@@ -77,7 +77,7 @@ article h2{margin:28px 0 12px;font-size:1.1rem;letter-spacing:-.02em;line-height
 article button{color:var(--blue);text-align:left;gap:14px;justify-content:flex-start}article time{min-width:42px}
 article .active button{color:var(--signal);text-decoration:underline;text-underline-offset:5px}
 #local,.empty{color:var(--sub);font-size:.875rem;margin-top:24px;line-height:1.6}
-#refs p{margin:8px 0}#local{font-size:.8rem;margin-top:12px}
+#local{font-size:.8rem;margin-top:12px}
 #mini{display:none}
 @media(hover:hover){.choose:hover b,.chapter:hover b,button:not(:disabled):hover:not(#play,#miniPlay),a:hover{color:var(--blue)}#play:hover{filter:brightness(1.13)}.quick:hover,#mark:hover,#theme:hover,.pin:hover{background:var(--wash)}}
 @media(max-height:740px){#art{height:158px}}
@@ -258,11 +258,15 @@ html:has(#finder[open]){overflow:hidden}
 .creditBody{border-left:2px solid var(--line);padding:0 0 0 17px;margin:12px 0 8px;max-width:56ch}
 .creditBody strong{color:var(--ink);font-size:.88rem}
 .creditBody p{margin:4px 0 10px;line-height:1.6}
-.creditBody #refs{font-size:.81rem;margin-bottom:16px}
 #sources summary{margin-top:0;min-height:38px}
 .foot-brand{font-weight:800;color:var(--ink)}
 .foot-origin{display:flex;align-items:center;column-gap:20px;flex-wrap:wrap}
 .foot-origin:has([open]){display:block}
+.foot-ext{display:inline-flex;align-items:center;gap:6px;color:var(--sub);text-decoration:none;font-weight:580;border-radius:6px;transition:color .15s}
+.foot-ext svg{width:16px;height:16px;flex:none}
+.foot-ext .foot-ext-arrow{width:13px;height:13px;opacity:.75}
+@media(hover:hover){.foot-ext:hover{color:var(--blue)}}
+.foot-ext:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:830px){
  #find kbd{display:none}.utility #find{width:auto}.utility{gap:4px}
 }
@@ -279,7 +283,7 @@ html:has(#finder[open]){overflow:hidden}
  .hit>svg{width:14px}
  .hitText b{font-size:.92rem}
  .hitText small{font-size:.8rem}
- .foot-origin{column-gap:14px}.foot-right{margin-right:0}
+ .foot-origin{column-gap:14px}.foot-right{margin-right:0}.foot-ext{min-height:44px}
 }
 @media(max-width:355px){.utility #find span{display:none}.utility #find{padding:0;min-width:40px}}
 @media(max-height:500px){#finder{margin:5px auto;max-height:calc(100dvh - 10px)}.findhelp{display:none}}
@@ -336,12 +340,12 @@ html:has(#finder[open]){overflow:hidden}
 <footer class="site-foot">
   <div class="foot-origin">
     <span class="foot-brand">DBD al oído</span>
+    <a class="foot-ext" href="https://tandasdbd.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Tandas DBD — Practica el test de DBD (se abre en una pestaña nueva)" title="Practica el test de DBD"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5H4V22H20V5H17M9 2H15V7H9ZM8 12H16M8 16H13"/></svg><span>Tandas DBD</span><svg class="foot-ext-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a>
     <details id="sources" class="foot-credit">
       <summary>Fuentes y créditos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="creditBody">
 <strong>Material de referencia</strong>
 <p>Asignatura de Disseny de Bases de Dades de la Facultat d’Informàtica de Barcelona, Universitat Politècnica de Catalunya (FIB · UPC).</p>
-<p id="refs"></p>
 <strong>Producción</strong>
 <p>Proyecto independiente de estudio. Guiones elaborados con ayuda de IA. Voces generadas con ElevenLabs.</p>
 </div>
@@ -616,7 +620,6 @@ function render(){
  }
  if(view==='parts'||view==='text')rows.push(ejercicio(e))
  box.innerHTML=rows.join('')
- $('#refs').textContent=e.topic+' · Diapositivas '+e.ref+' · Preguntas '+e.bank+'.'
  active();rowProgress()
 }
 function rowProgress(){
